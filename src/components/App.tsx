@@ -15,6 +15,30 @@ const Home = () => {
 
   console.log('Users:', users);
 
+  const [usersList, setUsersList] = React.useState(users);
+  const [isAscending, setIsAscending] = React.useState(true);
+
+  const handleNameSort = () => {
+    if (users && users.length > 0) {
+      const sortedUsers = [...users].sort((a: any, b: any) => {
+        if (isAscending) {
+          return a.name.localeCompare(b.name);
+        } else {
+          return b.name.localeCompare(a.name);
+        }
+      });
+      console.log('Sorted Users:', sortedUsers);
+      setUsersList(sortedUsers);
+      setIsAscending(!isAscending);
+    }
+  }
+
+  React.useEffect(() => {
+    if (users && users.length > 0) {
+      setUsersList(users);
+    }
+  }, [users]);
+
   return (
     <div className="text-left">
       <h1 className="text-2xl font-bold mb-4">Home Page</h1>
@@ -24,14 +48,14 @@ const Home = () => {
           <thead>
             <tr>
               <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">ID</th>
-              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Name</th>
+              <th onClick={handleNameSort} className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Name</th>
               <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Email</th>
             </tr>
           </thead>
           <tbody className="bg-white divide-y divide-gray-200">
             {usersLoading && <p>Loading users...</p>}
             {usersError && <p>Error loading users: {usersError}</p>}
-            {users && users.map((user: any) => (
+            {usersList && usersList.map((user: any) => (
               <tr key={user.id}>
                 <td className="px-6 py-4 text-left whitespace-nowrap">{user.id}</td>
                 <td className="px-6 py-4 text-left whitespace-nowrap">{user.name}</td>
